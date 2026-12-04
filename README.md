@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/React-TypeScript-3178C6?logo=typescript&logoColor=white" alt="React and TypeScript" />
   <img src="https://img.shields.io/badge/SQLite-local--first-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License" />
+  <a href="https://github.com/shy7890/capital-events-intelligence/actions/workflows/ci.yml"><img src="https://github.com/shy7890/capital-events-intelligence/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
 <p><i>先看变化，再看证据；先还原事件，再做人工判断。</i></p>
@@ -40,13 +41,22 @@
 
 ## Demo
 
-### 1. 今日线索与单股研究工作台
+以下截图来自**真实运行的本地系统**，数据由 `scripts/seed_demo.py` 生成的全合成内容驱动
+（虚构标的 999001/999002/999003，链接指向 example.com），不对应真实发行人或投资机会。
 
-![资本事件研究台 Demo](docs/assets/demo-capital-events.png)
+### 1. 单股研究工作台
 
-截图来自现有“庄眼”Demo：左侧按事件聚合今日线索，右侧进入单股研究台，查看走势、事件进度、相关公告和人工判断。图中走势为示意，截图用于展示产品信息架构与交互方向。
+![资本事件研究台 · 单股研究工作台](docs/assets/demo-capital-events.png)
 
-### 2. 从公告到事件时间线
+K 线、成交量、股东户数与事件节点同屏对照；评级、跟踪与 Markdown/JSON 导出在工作台内完成。
+
+### 2. 今日线索池
+
+![资本事件研究台 · 今日线索池](docs/assets/demo-capital-pool.png)
+
+按等级与共振数排序的活跃事件池，支持状态、事件属性与市值过滤。
+
+### 3. 从公告到事件时间线
 
 仓库附带一份完全合成的事件样例，方便在不接入真实数据的情况下理解数据流：
 
@@ -101,6 +111,9 @@ uv sync --extra dev
 # 初始化本地 SQLite 数据库
 uv run python scripts/init_db.py
 
+# 可选：填充全合成演示数据（虚构标的，幂等，不访问网络）
+uv run python scripts/seed_demo.py
+
 # 构建前端
 cd frontend
 npm ci
@@ -118,10 +131,11 @@ uv run uvicorn zhuang_monitor.main:app --host 127.0.0.1 --port 8317
 
 ## 工程验证
 
-- Python：`306 passed, 2 skipped`
-- 前端：TypeScript 检查通过，Vite 生产构建通过
+- Python：新克隆未构建前端时 `307 passed, 2 skipped`；`npm run build` 后 `308 passed, 1 skipped`（多出的一项为前端静态资源验证）。2026-12-05 本地复跑；CI 每次推送自动复跑，见上方徽章
+- 前端：TypeScript 检查通过，Vite 生产构建通过（`npm run build` 含 `tsc -b`）
 - 数据层：SQLite schema 初始化与重复运行保持幂等
-- 测试：覆盖事件规则、生命周期、采集、批处理、API、扫描、材料导出和通知契约
+- 测试：覆盖事件规则、生命周期、采集、批处理、API、扫描、材料导出和通知契约；全部离线运行，不访问真实数据源
+- 演示：`scripts/seed_demo.py` 可重复生成全合成数据，README 截图即来自该数据驱动的真实界面
 
 前端构建目前有一个 bundle size 提示，不影响构建成功；后续可以通过拆分 ECharts 等依赖继续优化首屏体积。
 
@@ -137,7 +151,7 @@ src/zhuang_monitor/
   material.py   Markdown / JSON 研究材料导出
   api.py        本地 REST API
 frontend/src/   React 研究工作台
-scripts/        初始化、刷新、扫描、导入和导出脚本
+scripts/        初始化、刷新、扫描、导入、导出与合成演示种子（seed_demo.py）
 tests/          离线单测与 API 契约测试
 examples/       合成数据与隐私安全示例
 ```

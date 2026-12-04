@@ -22,6 +22,7 @@ scripts/local/
 *.pdf
 *.png
 !docs/assets/demo-capital-events.png
+!docs/assets/demo-capital-pool.png
 .env
 .env.*
 .pytest_cache/
