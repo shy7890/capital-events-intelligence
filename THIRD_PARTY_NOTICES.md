@@ -21,4 +21,4 @@ This file records the current review boundary for the repository. It is not a su
 
 ## Scope of the repository license
 
-`LICENSE` applies to original project code only. It does not grant permission to copy upstream data, websites, trademarks, commercial APIs, or third-party source code whose license or provenance has not been separately confirmed.
+`LICENSE` (MITNC-1.0) applies to original project code only. It does not grant permission to copy upstream data, websites, trademarks, commercial APIs, or third-party source code whose license or provenance has not been separately confirmed.

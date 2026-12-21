@@ -2,6 +2,8 @@
 name = "capital-events-intelligence"
 version = "0.1.0"
 description = "面向中国 A 股公司行动与资本事件的事件驱动研究工作流"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",

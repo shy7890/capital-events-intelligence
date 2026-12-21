@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/React-TypeScript-3178C6?logo=typescript&logoColor=white" alt="React and TypeScript" />
   <img src="https://img.shields.io/badge/SQLite-local--first-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red.svg" alt="License: MITNC-1.0" /></a>
   <a href="https://github.com/shy7890/capital-events-intelligence/actions/workflows/ci.yml"><img src="https://github.com/shy7890/capital-events-intelligence/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
@@ -189,4 +189,4 @@ examples/       合成数据与隐私安全示例
 
 ## License
 
-原始代码采用 [MIT License](LICENSE)。上游数据、网站、商标、接口和第三方服务仍受其各自权利人约束。
+原始代码采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。该许可基于 MIT 条款，但不向 Anthropic, PBC 及其关联方授予任何权利。上游数据、网站、商标、接口和第三方服务仍受其各自权利人约束；第三方依赖继续沿用其各自原有许可。
